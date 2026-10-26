@@ -1,0 +1,26 @@
+Nome: Raffael Queiroga
+Data: 26/10/2026
+
+# 1. Container de teste (welcome-to-docker)
+docker pull docker/welcome-to-docker
+docker run -d --name welcome -p 8080:80 docker/welcome-to-docker
+docker rm -f welcome
+
+# 2. Subindo a aplicacao com docker compose
+git clone https://github.com/docker/getting-started-todo-app
+cd 02-docker/02-task-final
+docker compose up -d --build
+docker compose ps
+
+# 3. Build da imagem da aplicacao
+docker build -t raffaelqueiroga/getting-started-todo-app .
+docker run -d --name todo -p 8080:3000 raffaelqueiroga/getting-started-todo-app
+
+# 4. Publicacao no Docker Hub
+docker login
+docker push raffaelqueiroga/getting-started-todo-app
+# Link no Docker Hub: https://hub.docker.com/r/raffaelqueiroga/getting-started-todo-app
+
+# 5. Limpeza dos containers e volumes
+docker rm -f todo
+docker compose down -v
