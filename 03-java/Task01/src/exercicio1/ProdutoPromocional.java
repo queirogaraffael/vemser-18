@@ -5,6 +5,9 @@ public class ProdutoPromocional extends Produto {
 
     public ProdutoPromocional(String nome, double precoBase, double percentualDesconto) {
         super(nome, precoBase);
+        if (percentualDesconto < 0.0 || percentualDesconto > 100.0) {
+            throw new IllegalArgumentException("O percentual de desconto deve estar entre 0.0 e 100.0: " + percentualDesconto);
+        }
         this.percentualDesconto = percentualDesconto;
     }
 
@@ -13,6 +16,9 @@ public class ProdutoPromocional extends Produto {
     }
 
     public void setPercentualDesconto(double percentualDesconto) {
+        if (percentualDesconto < 0.0 || percentualDesconto > 100.0) {
+            throw new IllegalArgumentException("O percentual de desconto deve estar entre 0.0 e 100.0: " + percentualDesconto);
+        }
         this.percentualDesconto = percentualDesconto;
     }
 
@@ -22,4 +28,3 @@ public class ProdutoPromocional extends Produto {
         return getPrecoBase() - desconto;
     }
 }
-

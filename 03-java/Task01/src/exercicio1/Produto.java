@@ -5,6 +5,12 @@ public class Produto {
     private double precoBase;
 
     public Produto(String nome, double precoBase) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome do produto nao pode ser nulo ou vazio.");
+        }
+        if (precoBase < 0) {
+            throw new IllegalArgumentException("O preco base nao pode ser negativo: " + precoBase);
+        }
         this.nome = nome;
         this.precoBase = precoBase;
     }
@@ -14,6 +20,9 @@ public class Produto {
     }
 
     public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome do produto nao pode ser nulo ou vazio.");
+        }
         this.nome = nome;
     }
 
@@ -22,6 +31,9 @@ public class Produto {
     }
 
     public void setPrecoBase(double precoBase) {
+        if (precoBase < 0) {
+            throw new IllegalArgumentException("O preco base nao pode ser negativo: " + precoBase);
+        }
         this.precoBase = precoBase;
     }
 
@@ -29,4 +41,3 @@ public class Produto {
         return precoBase;
     }
 }
-
