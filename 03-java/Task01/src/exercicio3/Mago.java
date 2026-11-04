@@ -6,6 +6,12 @@ public class Mago extends Personagem {
 
     public Mago(String nome, int vida, int nivel, int mana, int custoMagia) {
         super(nome, vida, nivel);
+        if (mana < 0) {
+            throw new IllegalArgumentException("Mana nao pode ser negativa: " + mana);
+        }
+        if (custoMagia < 0) {
+            throw new IllegalArgumentException("Custo de magia nao pode ser negativo: " + custoMagia);
+        }
         this.mana = mana;
         this.custoMagia = custoMagia;
     }

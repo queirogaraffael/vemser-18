@@ -6,6 +6,15 @@ public class Personagem {
     private int nivel;
 
     public Personagem(String nome, int vida, int nivel) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome do personagem nao pode ser nulo ou vazio.");
+        }
+        if (vida < 0) {
+            throw new IllegalArgumentException("Vida inicial nao pode ser negativa: " + vida);
+        }
+        if (nivel < 1) {
+            throw new IllegalArgumentException("Nivel deve ser no minimo 1: " + nivel);
+        }
         this.nome = nome;
         this.vida = vida;
         this.nivel = nivel;
