@@ -8,14 +8,7 @@ public class ContaPoupanca extends ContaBancaria {
 
     @Override
     public boolean sacar(double valor) {
-        if (valor > 0 && valor <= super.getSaldo()) {
-            super.sacar(valor);
-            System.out.printf("Saque de R$ %.2f realizado. Saldo atual: R$ %.2f%n", valor, super.getSaldo());
-            return true;
-        } else {
-            System.out.printf("Saque de R$ %.2f bloqueado. Saldo insuficiente (Saldo: R$ %.2f)%n", valor, super.getSaldo());
-            return false;
-        }
+        return super.sacar(valor);
     }
 
     public void renderRendimento(double taxa) {

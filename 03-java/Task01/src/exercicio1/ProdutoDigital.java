@@ -6,6 +6,12 @@ public class ProdutoDigital extends Produto {
 
     public ProdutoDigital(String nome, double precoBase, double tamanhoArquivoMB, double taxaArmazenamentoPorMB) {
         super(nome, precoBase);
+        if (tamanhoArquivoMB < 0) {
+            throw new IllegalArgumentException("O tamanho do arquivo nao pode ser negativo: " + tamanhoArquivoMB);
+        }
+        if (taxaArmazenamentoPorMB < 0) {
+            throw new IllegalArgumentException("A taxa de armazenamento nao pode ser negativa: " + taxaArmazenamentoPorMB);
+        }
         this.tamanhoArquivoMB = tamanhoArquivoMB;
         this.taxaArmazenamentoPorMB = taxaArmazenamentoPorMB;
     }
@@ -15,6 +21,9 @@ public class ProdutoDigital extends Produto {
     }
 
     public void setTamanhoArquivoMB(double tamanhoArquivoMB) {
+        if (tamanhoArquivoMB < 0) {
+            throw new IllegalArgumentException("O tamanho do arquivo nao pode ser negativo: " + tamanhoArquivoMB);
+        }
         this.tamanhoArquivoMB = tamanhoArquivoMB;
     }
 
@@ -23,6 +32,9 @@ public class ProdutoDigital extends Produto {
     }
 
     public void setTaxaArmazenamentoPorMB(double taxaArmazenamentoPorMB) {
+        if (taxaArmazenamentoPorMB < 0) {
+            throw new IllegalArgumentException("A taxa de armazenamento nao pode ser negativa: " + taxaArmazenamentoPorMB);
+        }
         this.taxaArmazenamentoPorMB = taxaArmazenamentoPorMB;
     }
 
@@ -31,4 +43,3 @@ public class ProdutoDigital extends Produto {
         return getPrecoBase() + (getTamanhoArquivoMB() * getTaxaArmazenamentoPorMB());
     }
 }
-

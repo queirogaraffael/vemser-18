@@ -5,6 +5,9 @@ public class Guerreiro extends Personagem {
 
     public Guerreiro(String nome, int vida, int nivel, int armadura) {
         super(nome, vida, nivel);
+        if (armadura < 0) {
+            throw new IllegalArgumentException("Armadura nao pode ser negativa: " + armadura);
+        }
         this.armadura = armadura;
     }
 

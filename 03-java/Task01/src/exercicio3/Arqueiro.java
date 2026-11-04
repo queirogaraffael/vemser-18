@@ -5,6 +5,9 @@ public class Arqueiro extends Personagem {
 
     public Arqueiro(String nome, int vida, int nivel, double chanceCritico) {
         super(nome, vida, nivel);
+        if (chanceCritico < 0.0 || chanceCritico > 100.0) {
+            throw new IllegalArgumentException("Chance de critico deve estar entre 0.0 e 100.0: " + chanceCritico);
+        }
         this.chanceCritico = chanceCritico;
     }
 

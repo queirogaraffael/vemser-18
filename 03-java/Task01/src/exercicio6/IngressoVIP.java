@@ -1,11 +1,16 @@
 package exercicio6;
 
 public class IngressoVIP extends Ingresso {
+    private static final double VALOR_ADICIONAL_OPEN_BAR = 120.00;
+
     private double valorCamarote;
     private boolean temOpenBar;
 
     public IngressoVIP(String nomeEvento, double precoBase, double valorCamarote, boolean temOpenBar) {
         super(nomeEvento, precoBase);
+        if (valorCamarote < 0) {
+            throw new IllegalArgumentException("Valor do camarote nao pode ser negativo: " + valorCamarote);
+        }
         this.valorCamarote = valorCamarote;
         this.temOpenBar = temOpenBar;
     }
@@ -22,7 +27,7 @@ public class IngressoVIP extends Ingresso {
     public double calcularPrecoFinal() {
         double total = getPrecoBase() + valorCamarote;
         if (temOpenBar) {
-            total += 120.00;
+            total += VALOR_ADICIONAL_OPEN_BAR;
         }
         return total;
     }

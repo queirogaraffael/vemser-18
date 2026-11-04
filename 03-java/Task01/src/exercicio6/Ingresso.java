@@ -5,6 +5,12 @@ public class Ingresso {
     private double precoBase;
 
     public Ingresso(String nomeEvento, double precoBase) {
+        if (nomeEvento == null || nomeEvento.isBlank()) {
+            throw new IllegalArgumentException("Nome do evento nao pode ser nulo ou vazio.");
+        }
+        if (precoBase < 0) {
+            throw new IllegalArgumentException("Preco base nao pode ser negativo: " + precoBase);
+        }
         this.nomeEvento = nomeEvento;
         this.precoBase = precoBase;
     }
