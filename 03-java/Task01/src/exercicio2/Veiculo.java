@@ -7,6 +7,18 @@ public class Veiculo {
     private double precoBase;
 
     public Veiculo(String marca, String modelo, int anoFabricacao, double precoBase) {
+        if (marca == null || marca.isBlank()) {
+            throw new IllegalArgumentException("Marca nao pode ser nula ou vazia.");
+        }
+        if (modelo == null || modelo.isBlank()) {
+            throw new IllegalArgumentException("Modelo nao pode ser nulo ou vazio.");
+        }
+        if (precoBase < 0) {
+            throw new IllegalArgumentException("Preco base nao pode ser negativo: " + precoBase);
+        }
+        if (anoFabricacao <= 1885) {
+            throw new IllegalArgumentException("Ano de fabricacao invalido: " + anoFabricacao);
+        }
         this.marca = marca;
         this.modelo = modelo;
         this.anoFabricacao = anoFabricacao;
@@ -34,7 +46,7 @@ public class Veiculo {
     }
 
     public void exibirDados() {
-        System.out.println("Marca: " + getMarca() + " | Modelo: " + getModelo()
-                + " | Ano: " + getAnoFabricacao() + " | Preco base: R$ " + getPrecoBase());
+        System.out.printf("Marca: %s | Modelo: %s | Ano: %d | Preco base: R$ %.2f%n",
+                getMarca(), getModelo(), getAnoFabricacao(), getPrecoBase());
     }
 }

@@ -7,6 +7,9 @@ public class Carro extends Veiculo {
     public Carro(String marca, String modelo, int anoFabricacao, double precoBase,
                  int quantidadePortas, boolean temArCondicionado) {
         super(marca, modelo, anoFabricacao, precoBase);
+        if (quantidadePortas <= 0) {
+            throw new IllegalArgumentException("Quantidade de portas deve ser positiva: " + quantidadePortas);
+        }
         this.quantidadePortas = quantidadePortas;
         this.temArCondicionado = temArCondicionado;
     }
@@ -30,8 +33,7 @@ public class Carro extends Veiculo {
 
     @Override
     public void exibirDados() {
-        System.out.println("Carro - Marca: " + getMarca() + " | Modelo: " + getModelo()
-                + " | Ano: " + getAnoFabricacao() + " | Preco base: R$ " + getPrecoBase()
-                + " | Portas: " + quantidadePortas + " | Ar-condicionado: " + temArCondicionado);
+        System.out.printf("Carro - Marca: %s | Modelo: %s | Ano: %d | Preco base: R$ %.2f | Portas: %d | Ar-condicionado: %b%n",
+                getMarca(), getModelo(), getAnoFabricacao(), getPrecoBase(), quantidadePortas, temArCondicionado);
     }
 }

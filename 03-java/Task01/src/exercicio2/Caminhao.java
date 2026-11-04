@@ -7,6 +7,12 @@ public class Caminhao extends Veiculo {
     public Caminhao(String marca, String modelo, int anoFabricacao, double precoBase,
                     double capacidadeCargaToneladas, int quantidadeEixos) {
         super(marca, modelo, anoFabricacao, precoBase);
+        if (capacidadeCargaToneladas < 0) {
+            throw new IllegalArgumentException("Capacidade de carga nao pode ser negativa: " + capacidadeCargaToneladas);
+        }
+        if (quantidadeEixos <= 0) {
+            throw new IllegalArgumentException("Quantidade de eixos deve ser maior que zero: " + quantidadeEixos);
+        }
         this.capacidadeCargaToneladas = capacidadeCargaToneladas;
         this.quantidadeEixos = quantidadeEixos;
     }
@@ -29,8 +35,7 @@ public class Caminhao extends Veiculo {
 
     @Override
     public void exibirDados() {
-        System.out.println("Caminhao - Marca: " + getMarca() + " | Modelo: " + getModelo()
-                + " | Ano: " + getAnoFabricacao() + " | Preco base: R$ " + getPrecoBase()
-                + " | Carga: " + capacidadeCargaToneladas + "t | Eixos: " + quantidadeEixos);
+        System.out.printf("Caminhao - Marca: %s | Modelo: %s | Ano: %d | Preco base: R$ %.2f | Carga: %.1ft | Eixos: %d%n",
+                getMarca(), getModelo(), getAnoFabricacao(), getPrecoBase(), capacidadeCargaToneladas, quantidadeEixos);
     }
 }
