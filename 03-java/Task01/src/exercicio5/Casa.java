@@ -8,6 +8,9 @@ public class Casa extends Imovel {
     public Casa(String endereco, double areaTotal, double valorBaseAluguel,
             double tamanhoQuintal, boolean possuiPiscina) {
         super(endereco, areaTotal, valorBaseAluguel);
+        if (tamanhoQuintal < 0) {
+            throw new IllegalArgumentException("Tamanho do quintal nao pode ser negativo: " + tamanhoQuintal);
+        }
         this.tamanhoQuintal = tamanhoQuintal;
         this.possuiPiscina = possuiPiscina;
     }
@@ -32,8 +35,8 @@ public class Casa extends Imovel {
     @Override
     public void exibirDados() {
         System.out.printf(
-                "Casa - Endereço: %s | Área: %.2f m² | Quintal: %.2f m² | Piscina: %s | Aluguel Base: R$ %.2f%n",
+                "Casa - Endereco: %s | Area: %.2f m2 | Quintal: %.2f m2 | Piscina: %s | Aluguel Base: R$ %.2f%n",
                 getEndereco(), getAreaTotal(), getTamanhoQuintal(),
-                isPossuiPiscina() ? "Sim" : "Não", getValorBaseAluguel());
+                isPossuiPiscina() ? "Sim" : "Nao", getValorBaseAluguel());
     }
 }
