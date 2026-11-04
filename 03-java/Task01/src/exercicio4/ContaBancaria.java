@@ -6,6 +6,15 @@ public class ContaBancaria {
     private double saldo;
 
     public ContaBancaria(String titular, String numeroConta, double saldo) {
+        if (titular == null || titular.isBlank()) {
+            throw new IllegalArgumentException("Titular nao pode ser nulo ou vazio.");
+        }
+        if (numeroConta == null || numeroConta.isBlank()) {
+            throw new IllegalArgumentException("Numero da conta nao pode ser nulo ou vazio.");
+        }
+        if (saldo < 0) {
+            throw new IllegalArgumentException("Saldo inicial nao pode ser negativo: " + saldo);
+        }
         this.titular = titular;
         this.numeroConta = numeroConta;
         this.saldo = saldo;
@@ -37,7 +46,16 @@ public class ContaBancaria {
             System.out.println("Valor de saque invalido.");
             return false;
         }
-        this.saldo -= valor;
+        if (valor > this.saldo) {
+            System.out.printf("Saque de R$ %.2f negado. Saldo insuficiente (Saldo: R$ %.2f)%n", valor, this.saldo);
+            return false;
+        }
+        debitar(valor);
+        System.out.printf("Saque de R$ %.2f realizado. Saldo atual: R$ %.2f%n", valor, this.saldo);
         return true;
+    }
+
+    protected void debitar(double valor) {
+        this.saldo -= valor;
     }
 }
