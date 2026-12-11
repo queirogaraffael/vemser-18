@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotação e atendimento | VidaClara Saúde</title>
+  <meta name="description" content="Peça uma cotação ou fale com o atendimento ao beneficiário da VidaClara Saúde. Formulário acessível, com revisão antes do envio.">
+  <meta name="theme-color" content="#0b5c8a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+  <header class="cabecalho">
+    <div class="cabecalho__utilitarios">
+      <div class="container">
+        <div class="barra-acessibilidade" role="group" aria-label="Ferramentas de acessibilidade">
+          <span class="barra-acessibilidade__titulo">Acessibilidade:</span>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="fonte-menor">A-<span class="sr-only"> Diminuir texto</span></button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="fonte-maior">A+<span class="sr-only"> Aumentar texto</span></button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="alto-contraste" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="filtro-imagem" aria-pressed="false">Imagens em tons de cinza</button>
+          <p class="sr-only" id="aviso-acessibilidade" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="container cabecalho__principal">
+      <a class="logotipo" href="index.html">
+        <img src="img/logo.svg" alt="" width="48" height="48">
+        <span>VidaClara Saúde</span>
+      </a>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="navegacao__lista">
+          <li><a class="navegacao__link" href="index.html">Início</a></li>
+          <li><a class="navegacao__link" href="planos.html">Planos e coberturas</a></li>
+          <li><a class="navegacao__link" href="contato.html" aria-current="page">Cotação e contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="principal" id="conteudo-principal">
+    <div class="container">
+      <section class="secao" aria-labelledby="titulo-pagina">
+        <h1 id="titulo-pagina">Cotação e atendimento</h1>
+        <p>Peça uma proposta ou fale com o atendimento ao beneficiário. Você poderá revisar tudo antes de confirmar.</p>
+        <p class="aviso aviso--alerta"><strong>Emergência?</strong> Este formulário não atende urgências. Em risco de vida, ligue para o SAMU: <a href="tel:192">192</a>.</p>
+        <p class="aviso"><strong>Demonstração:</strong> este site é um projeto educacional. Nenhum dado é enviado, armazenado ou compartilhado.</p>
+      </section>
+
+      <div id="area-formulario" class="secao">
+        <h2 id="titulo-formulario" tabindex="-1">Preencha seus dados</h2>
+        <p>Todos os campos são obrigatórios, exceto os marcados como opcionais.</p>
+
+        <div id="resumo-erros" class="painel painel--erro" tabindex="-1" hidden>
+          <h3 id="titulo-resumo-erros"></h3>
+          <p>Corrija os campos abaixo e tente novamente:</p>
+          <ul id="lista-erros" class="painel__lista"></ul>
+        </div>
+
+        <form id="formulario-cotacao" class="formulario" aria-labelledby="titulo-formulario">
+          <fieldset class="grupo" data-campo aria-describedby="tipo-atendimento-dica tipo-atendimento-erro">
+            <legend>Tipo de atendimento <span class="campo__status">(obrigatório)</span></legend>
+            <p class="campo__dica" id="tipo-atendimento-dica">Escolha o motivo do seu contato.</p>
+            <div class="opcao">
+              <input class="opcao__entrada" type="radio" id="tipo-atendimento-cotacao" name="tipo-atendimento" value="cotacao" required>
+              <label class="opcao__rotulo" for="tipo-atendimento-cotacao">Quero uma cotação</label>
+            </div>
+            <div class="opcao">
+              <input class="opcao__entrada" type="radio" id="tipo-atendimento-beneficiario" name="tipo-atendimento" value="beneficiario" required>
+              <label class="opcao__rotulo" for="tipo-atendimento-beneficiario">Sou beneficiário e preciso de atendimento</label>
+            </div>
+            <p class="campo__erro" id="tipo-atendimento-erro"></p>
+          </fieldset>
+
+          <fieldset class="grupo" data-campo aria-describedby="modalidade-dica modalidade-erro">
+            <legend>Modalidade do plano <span class="campo__status">(obrigatório)</span></legend>
+            <p class="campo__dica" id="modalidade-dica">Na cotação, escolha a modalidade de interesse. No atendimento, a que você já tem.</p>
+            <div class="opcao">
+              <input class="opcao__entrada" type="radio" id="modalidade-individual" name="modalidade" value="individual" required>
+              <label class="opcao__rotulo" for="modalidade-individual">Individual</label>
+            </div>
+            <div class="opcao">
+              <input class="opcao__entrada" type="radio" id="modalidade-familiar" name="modalidade" value="familiar" required>
+              <label class="opcao__rotulo" for="modalidade-familiar">Familiar</label>
+            </div>
+            <div class="opcao">
+              <input class="opcao__entrada" type="radio" id="modalidade-empresarial" name="modalidade" value="empresarial" required>
+              <label class="opcao__rotulo" for="modalidade-empresarial">Empresarial</label>
+            </div>
+            <p class="campo__erro" id="modalidade-erro"></p>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>Seus dados</legend>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="nome">Nome completo <span class="campo__status">(obrigatório)</span></label>
+              <p class="campo__dica" id="nome-dica">Digite nome e sobrenome.</p>
+              <input class="campo__controle" id="nome" name="nome" type="text" required aria-required="true" autocomplete="name" minlength="5" data-erro-formato="Informe seu nome completo." aria-describedby="nome-dica nome-erro">
+              <p class="campo__erro" id="nome-erro"></p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="cpf">CPF <span class="campo__status">(obrigatório)</span></label>
+              <p class="campo__dica" id="cpf-dica">Pode digitar só os números. Usamos o CPF para localizar seu cadastro ou gerar a proposta.</p>
+              <input class="campo__controle" id="cpf" name="cpf" type="text" required aria-required="true" inputmode="numeric" autocomplete="off" maxlength="14" pattern="\d{3}\.?\d{3}\.?\d{3}-?\d{2}" data-erro-formato="Informe o CPF com 11 números, por exemplo 123.456.789-09." data-validador="cpf" aria-describedby="cpf-dica cpf-erro">
+              <p class="campo__erro" id="cpf-erro"></p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="nascimento">Data de nascimento <span class="campo__status">(obrigatório)</span></label>
+              <input class="campo__controle" id="nascimento" name="nascimento" type="date" required aria-required="true" autocomplete="bday" min="1900-01-01" data-erro-formato="Informe uma data de nascimento válida." data-erro-intervalo="Informe uma data de nascimento válida, a partir de 1900 e até hoje." aria-describedby="nascimento-erro">
+              <p class="campo__erro" id="nascimento-erro"></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="grupo">
+            <legend>Contato e detalhes</legend>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="email">E-mail <span class="campo__status">(obrigatório)</span></label>
+              <p class="campo__dica" id="email-dica">Exemplo: nome@exemplo.com.br</p>
+              <input class="campo__controle" id="email" name="email" type="email" required aria-required="true" autocomplete="email" inputmode="email" data-erro-formato="Informe um e-mail válido, como nome@exemplo.com.br." aria-describedby="email-dica email-erro">
+              <p class="campo__erro" id="email-erro"></p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="telefone">Telefone com DDD <span class="campo__status">(obrigatório)</span></label>
+              <p class="campo__dica" id="telefone-dica">Exemplo: (11) 91234-5678. É o número para retornarmos o contato.</p>
+              <input class="campo__controle" id="telefone" name="telefone" type="tel" required aria-required="true" autocomplete="tel" inputmode="tel" pattern="\(?\d{2}\)?\s?9?\d{4}-?\d{4}" data-erro-formato="Informe o telefone com DDD, por exemplo (11) 91234-5678." aria-describedby="telefone-dica telefone-erro">
+              <p class="campo__erro" id="telefone-erro"></p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="cep">CEP <span class="campo__status">(opcional)</span></label>
+              <p class="campo__dica" id="cep-dica">Ajuda a indicar a rede credenciada mais próxima.</p>
+              <input class="campo__controle" id="cep" name="cep" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="9" pattern="\d{5}-?\d{3}" data-erro-formato="Informe o CEP com 8 números, por exemplo 01310-100." aria-describedby="cep-dica cep-erro">
+              <p class="campo__erro" id="cep-erro"></p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="vidas">Quantidade de pessoas no plano <span class="campo__status">(obrigatório)</span></label>
+              <p class="campo__dica" id="vidas-dica">Inclua você e todos os dependentes.</p>
+              <input class="campo__controle" id="vidas" name="vidas" type="number" required aria-required="true" inputmode="numeric" min="1" max="500" step="1" autocomplete="off" data-erro-formato="Informe um número inteiro de pessoas." data-erro-intervalo="Informe um número inteiro entre 1 e 500." aria-describedby="vidas-dica vidas-erro">
+              <p class="campo__erro" id="vidas-erro"></p>
+            </div>
+            <div class="campo" data-campo>
+              <label class="campo__rotulo" for="mensagem">Mensagem <span class="campo__status">(opcional)</span></label>
+              <p class="campo__dica" id="mensagem-dica">Conte brevemente o que você precisa. Não informe dados de saúde aqui.</p>
+              <textarea class="campo__controle" id="mensagem" name="mensagem" rows="4" maxlength="500" aria-describedby="mensagem-dica mensagem-erro"></textarea>
+              <p class="campo__erro" id="mensagem-erro"></p>
+            </div>
+          </fieldset>
+
+          <div data-campo data-fora-resumo>
+            <div class="opcao">
+              <input class="opcao__entrada" type="checkbox" id="consentimento" name="consentimento" required aria-required="true" aria-describedby="consentimento-erro">
+              <label class="opcao__rotulo" for="consentimento">Concordo com o uso dos meus dados para responder a esta solicitação, conforme a LGPD. <span class="campo__status">(obrigatório)</span></label>
+            </div>
+            <p class="campo__erro" id="consentimento-erro"></p>
+          </div>
+
+          <div class="formulario__acoes">
+            <button type="submit" class="botao">Revisar solicitação</button>
+          </div>
+          <noscript><p class="aviso">Para revisar e confirmar a solicitação, ative o JavaScript do navegador ou ligue para a central: 0800 123 4568.</p></noscript>
+        </form>
+      </div>
+
+      <section id="painel-revisao" class="painel" aria-labelledby="titulo-revisao" hidden>
+        <h2 id="titulo-revisao" tabindex="-1">Revise seus dados antes de enviar</h2>
+        <p>Confira as informações abaixo. Nada será enviado até você clicar em "Confirmar envio". Se algo estiver errado, volte e edite.</p>
+        <dl id="lista-revisao" class="resumo"></dl>
+        <div class="formulario__acoes">
+          <button type="button" class="botao" id="botao-confirmar">Confirmar envio</button>
+          <button type="button" class="botao botao--secundario" id="botao-editar">Voltar e editar</button>
+        </div>
+      </section>
+
+      <section id="painel-sucesso" class="painel" aria-labelledby="titulo-sucesso" hidden>
+        <h2 id="titulo-sucesso" tabindex="-1">Solicitação confirmada (simulação)</h2>
+        <p>Esta é uma demonstração educacional: nenhum dado foi enviado ou armazenado. Em um site real, você receberia aqui um número de protocolo e o prazo de retorno.</p>
+        <div class="formulario__acoes">
+          <button type="button" class="botao botao--secundario" id="botao-nova-solicitacao">Fazer nova solicitação</button>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-outros-canais">
+        <h2 id="titulo-outros-canais">Prefere falar com a gente?</h2>
+        <p>Ligue para a central de atendimento, de segunda a sexta, das 8h às 20h: <a href="tel:08001234568">0800 123 4568</a>.</p>
+        <p>Para reclamações e sugestões, use a ouvidoria: <a href="tel:08001234569">0800 123 4569</a>.</p>
+      </section>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <h2 class="rodape__titulo">VidaClara Saúde</h2>
+          <p>Operadora fictícia criada para fins educacionais. Registro de operadora nº 000000 (fictício).</p>
+          <p>Atendimento humano, informação clara e cuidado contínuo.</p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Ouvidoria</h2>
+          <p>Reclamações, sugestões e elogios.</p>
+          <p><a href="tel:08001234569">0800 123 4569</a></p>
+          <p><a href="mailto:ouvidoria@vidaclara.example">ouvidoria@vidaclara.example</a></p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Emergência</h2>
+          <p>Em risco de vida, ligue para o SAMU: <a href="tel:192">192</a>.</p>
+          <p>Urgência do plano, 24 horas: <a href="tel:08001234567">0800 123 4567</a>.</p>
+        </div>
+      </div>
+      <p class="rodape__direitos">&copy; <span id="ano-atual">2026</span> VidaClara Saúde. Projeto educacional, sem fins comerciais.</p>
+    </div>
+  </footer>
+</body>
+</html>

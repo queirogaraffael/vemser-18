@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início | VidaClara Saúde</title>
+  <meta name="description" content="VidaClara Saúde: plano de saúde com atendimento acolhedor, informação clara e canais de emergência sempre à mão.">
+  <meta name="theme-color" content="#0b5c8a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+  <header class="cabecalho">
+    <div class="cabecalho__utilitarios">
+      <div class="container">
+        <div class="barra-acessibilidade" role="group" aria-label="Ferramentas de acessibilidade">
+          <span class="barra-acessibilidade__titulo">Acessibilidade:</span>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="fonte-menor">A-<span class="sr-only"> Diminuir texto</span></button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="fonte-maior">A+<span class="sr-only"> Aumentar texto</span></button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="alto-contraste" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="filtro-imagem" aria-pressed="false">Imagens em tons de cinza</button>
+          <p class="sr-only" id="aviso-acessibilidade" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="container cabecalho__principal">
+      <a class="logotipo" href="index.html">
+        <img src="img/logo.svg" alt="" width="48" height="48">
+        <span>VidaClara Saúde</span>
+      </a>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="navegacao__lista">
+          <li><a class="navegacao__link" href="index.html" aria-current="page">Início</a></li>
+          <li><a class="navegacao__link" href="planos.html">Planos e coberturas</a></li>
+          <li><a class="navegacao__link" href="contato.html">Cotação e contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="principal" id="conteudo-principal">
+    <div class="container">
+      <section class="hero grade grade--larga" aria-labelledby="titulo-pagina">
+        <div class="hero__texto">
+          <h1 id="titulo-pagina">Cuidar de você com clareza e acolhimento</h1>
+          <p class="hero__resumo">A VidaClara Saúde oferece planos com atendimento humano, rede credenciada ampla e informações simples, sem letras miúdas.</p>
+          <div class="hero__acoes">
+            <a class="botao" href="contato.html">Solicitar cotação</a>
+            <a class="botao botao--secundario" href="planos.html">Conhecer os planos</a>
+          </div>
+        </div>
+        <figure class="figura">
+          <img class="figura__imagem" src="img/banner-atendimento.jpg" alt="" width="1200" height="600">
+          <figcaption class="figura__legenda">Atendimento presencial e digital, feito por uma equipe preparada para acolher você.</figcaption>
+          <div class="figura__acoes">
+            <button type="button" class="botao botao--secundario" data-acao="filtro-imagem" aria-pressed="false">Ver imagens em tons de cinza</button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-canais">
+        <h2 id="titulo-canais">Atendimento e emergência</h2>
+        <p>Escolha o canal mais adequado. Em caso de risco de vida, não use o formulário do site: ligue imediatamente.</p>
+        <div class="grade">
+          <article class="cartao cartao--emergencia">
+            <h3>Emergência 24 horas</h3>
+            <p>Em risco de vida, ligue para o SAMU. Beneficiários também podem acionar a central de urgência do plano.</p>
+            <div class="cartao__acoes">
+              <a class="botao botao--alerta" href="tel:192">Ligar para o SAMU: 192</a>
+              <a class="botao botao--alerta" href="tel:08001234567">Urgência do plano: 0800 123 4567</a>
+            </div>
+          </article>
+          <article class="cartao">
+            <h3>Central de atendimento</h3>
+            <p>Dúvidas, autorizações, agendamentos e segunda via de boleto. De segunda a sexta, das 8h às 20h.</p>
+            <div class="cartao__acoes">
+              <a class="botao" href="tel:08001234568">Central: 0800 123 4568</a>
+              <a class="botao botao--secundario" href="contato.html">Fale conosco pelo site</a>
+            </div>
+          </article>
+          <article class="cartao">
+            <h3>Ouvidoria</h3>
+            <p>Canal para reclamações, sugestões e elogios, com resposta em linguagem clara.</p>
+            <div class="cartao__acoes">
+              <a class="botao botao--secundario" href="tel:08001234569">Ouvidoria: 0800 123 4569</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-diferenciais">
+        <h2 id="titulo-diferenciais">Nossos diferenciais</h2>
+        <div class="grade">
+          <article class="cartao">
+            <h3>Rede credenciada ampla</h3>
+            <p>Hospitais, clínicas e laboratórios perto de você, com busca simples de profissionais.</p>
+          </article>
+          <article class="cartao">
+            <h3>Atendimento digital</h3>
+            <p>Telemedicina, guias e agendamentos pelo celular, sem filas e sem burocracia.</p>
+          </article>
+          <article class="cartao">
+            <h3>Cuidado preventivo</h3>
+            <p>Programas de acompanhamento para prevenir doenças e promover bem-estar no dia a dia.</p>
+          </article>
+          <article class="cartao">
+            <h3>Transparência</h3>
+            <p>Prazos de carência, coberturas e regras de reajuste explicados de forma objetiva.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-etapas">
+        <h2 id="titulo-etapas">Como usar o plano em 3 passos</h2>
+        <ol class="lista-etapas">
+          <li>
+            <article class="cartao">
+              <img class="cartao__imagem" src="img/etapa-guia.jpg" alt="Pessoa usando o celular para solicitar online a guia de autorização de consulta." width="600" height="400" loading="lazy" decoding="async">
+              <h3>Passo 1: peça a guia</h3>
+              <p>Solicite a autorização da consulta ou do exame pelo aplicativo ou pela central.</p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao">
+              <img class="cartao__imagem" src="img/etapa-rede.jpg" alt="Pessoa consultando em um tablet o mapa com médicos e clínicas da rede credenciada." width="600" height="400" loading="lazy" decoding="async">
+              <h3>Passo 2: escolha a rede</h3>
+              <p>Pesquise médicos e clínicas credenciados perto de você e compare as opções.</p>
+            </article>
+          </li>
+          <li>
+            <article class="cartao">
+              <img class="cartao__imagem" src="img/etapa-agendamento.jpg" alt="Pessoa escolhendo dia e horário da consulta em um calendário." width="600" height="400" loading="lazy" decoding="async">
+              <h3>Passo 3: agende</h3>
+              <p>Escolha o melhor dia e horário e receba a confirmação do atendimento.</p>
+            </article>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <h2 class="rodape__titulo">VidaClara Saúde</h2>
+          <p>Operadora fictícia criada para fins educacionais. Registro de operadora nº 000000 (fictício).</p>
+          <p>Atendimento humano, informação clara e cuidado contínuo.</p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Ouvidoria</h2>
+          <p>Reclamações, sugestões e elogios.</p>
+          <p><a href="tel:08001234569">0800 123 4569</a></p>
+          <p><a href="mailto:ouvidoria@vidaclara.example">ouvidoria@vidaclara.example</a></p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Emergência</h2>
+          <p>Em risco de vida, ligue para o SAMU: <a href="tel:192">192</a>.</p>
+          <p>Urgência do plano, 24 horas: <a href="tel:08001234567">0800 123 4567</a>.</p>
+        </div>
+      </div>
+      <p class="rodape__direitos">&copy; <span id="ano-atual">2026</span> VidaClara Saúde. Projeto educacional, sem fins comerciais.</p>
+    </div>
+  </footer>
+</body>
+</html>

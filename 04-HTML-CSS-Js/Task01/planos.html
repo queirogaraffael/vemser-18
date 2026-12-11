@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Planos e coberturas | VidaClara Saúde</title>
+  <meta name="description" content="Conheça os planos Individual, Familiar e Empresarial da VidaClara Saúde e consulte a tabela de prazos de carência.">
+  <meta name="theme-color" content="#0b5c8a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+  <header class="cabecalho">
+    <div class="cabecalho__utilitarios">
+      <div class="container">
+        <div class="barra-acessibilidade" role="group" aria-label="Ferramentas de acessibilidade">
+          <span class="barra-acessibilidade__titulo">Acessibilidade:</span>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="fonte-menor">A-<span class="sr-only"> Diminuir texto</span></button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="fonte-maior">A+<span class="sr-only"> Aumentar texto</span></button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="alto-contraste" aria-pressed="false">Alto contraste</button>
+          <button type="button" class="botao botao--secundario botao--compacto" data-acao="filtro-imagem" aria-pressed="false">Imagens em tons de cinza</button>
+          <p class="sr-only" id="aviso-acessibilidade" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="container cabecalho__principal">
+      <a class="logotipo" href="index.html">
+        <img src="img/logo.svg" alt="" width="48" height="48">
+        <span>VidaClara Saúde</span>
+      </a>
+      <nav class="navegacao" aria-label="Principal">
+        <ul class="navegacao__lista">
+          <li><a class="navegacao__link" href="index.html">Início</a></li>
+          <li><a class="navegacao__link" href="planos.html" aria-current="page">Planos e coberturas</a></li>
+          <li><a class="navegacao__link" href="contato.html">Cotação e contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="principal" id="conteudo-principal">
+    <div class="container">
+      <section class="secao" aria-labelledby="titulo-pagina">
+        <h1 id="titulo-pagina">Planos e coberturas</h1>
+        <p>Compare as modalidades da VidaClara Saúde e consulte os prazos de carência de cada tipo de cobertura. Os valores e prazos desta página são fictícios.</p>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-modalidades">
+        <h2 id="titulo-modalidades">Modalidades de plano</h2>
+        <div class="grade">
+          <article class="cartao">
+            <h3>Plano Individual</h3>
+            <p>Para quem busca cobertura completa para si, com contratação simples.</p>
+            <ul class="cartao__lista">
+              <li>Consultas, exames e terapias</li>
+              <li>Internação hospitalar e cirurgias</li>
+              <li>Telemedicina 24 horas</li>
+              <li>Programa de cuidado preventivo</li>
+            </ul>
+            <div class="cartao__acoes">
+              <a class="botao" href="contato.html?plano=individual">Pedir cotação do plano Individual</a>
+            </div>
+          </article>
+          <article class="cartao">
+            <h3>Plano Familiar</h3>
+            <p>Para até 6 pessoas da mesma família, com um único boleto.</p>
+            <ul class="cartao__lista">
+              <li>Inclui cônjuge, filhos e enteados</li>
+              <li>Pediatria e acompanhamento de gestantes</li>
+              <li>Desconto progressivo a partir do 3º dependente</li>
+              <li>Telemedicina para todos os dependentes</li>
+            </ul>
+            <div class="cartao__acoes">
+              <a class="botao" href="contato.html?plano=familiar">Pedir cotação do plano Familiar</a>
+            </div>
+          </article>
+          <article class="cartao">
+            <h3>Plano Empresarial</h3>
+            <p>Para empresas com 2 ou mais vidas e CNPJ ativo.</p>
+            <ul class="cartao__lista">
+              <li>Gestão online de beneficiários</li>
+              <li>Carências reduzidas conforme o porte da empresa</li>
+              <li>Programa de saúde preventiva para equipes</li>
+              <li>Atendimento dedicado ao RH</li>
+            </ul>
+            <div class="cartao__acoes">
+              <a class="botao" href="contato.html?plano=empresarial">Pedir cotação do plano Empresarial</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-carencias">
+        <h2 id="titulo-carencias">Prazos de carência</h2>
+        <p>Carência é o tempo de espera, contado a partir da contratação, para usar cada tipo de cobertura. Em telas pequenas, role a tabela na horizontal.</p>
+        <div class="tabela-rolavel" role="region" aria-labelledby="legenda-carencias" tabindex="0">
+          <table class="tabela">
+            <caption id="legenda-carencias">Prazos de carência por tipo de cobertura (valores fictícios)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Cobertura</th>
+                <th scope="col">Prazo de carência</th>
+                <th scope="col">O que inclui</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Urgência e emergência</th>
+                <td>24 horas</td>
+                <td>Atendimento imediato em situações de risco de vida ou de lesões irreparáveis.</td>
+              </tr>
+              <tr>
+                <th scope="row">Consultas médicas</th>
+                <td>30 dias</td>
+                <td>Consultas eletivas em clínica geral e especialidades.</td>
+              </tr>
+              <tr>
+                <th scope="row">Exames simples</th>
+                <td>30 dias</td>
+                <td>Exames laboratoriais de rotina e radiografias.</td>
+              </tr>
+              <tr>
+                <th scope="row">Exames complexos</th>
+                <td>180 dias</td>
+                <td>Ressonância magnética, tomografia e procedimentos de alto custo.</td>
+              </tr>
+              <tr>
+                <th scope="row">Terapias</th>
+                <td>120 dias</td>
+                <td>Fisioterapia, fonoaudiologia e psicoterapia, conforme indicação médica.</td>
+              </tr>
+              <tr>
+                <th scope="row">Internações e cirurgias</th>
+                <td>180 dias</td>
+                <td>Internação hospitalar, cirurgias e acompanhamento no pós-operatório.</td>
+              </tr>
+              <tr>
+                <th scope="row">Parto</th>
+                <td>300 dias</td>
+                <td>Parto e cobertura do recém-nascido nos primeiros 30 dias.</td>
+              </tr>
+              <tr>
+                <th scope="row">Doenças e lesões preexistentes</th>
+                <td>Até 24 meses</td>
+                <td>Cobertura parcial temporária para procedimentos de alta complexidade ligados à condição declarada.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="aviso"><strong>Importante:</strong> os prazos valem para todas as modalidades. No plano Empresarial, as carências podem ser reduzidas ou dispensadas conforme o número de vidas.</p>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-glossario">
+        <h2 id="titulo-glossario">Glossário: termos do plano em palavras simples</h2>
+        <dl class="glossario">
+          <div>
+            <dt>Carência</dt>
+            <dd>Tempo de espera, depois de contratar o plano, até poder usar um serviço específico.</dd>
+          </div>
+          <div>
+            <dt>Coparticipação</dt>
+            <dd>Valor que você paga por consulta, exame ou terapia, além da mensalidade.</dd>
+          </div>
+          <div>
+            <dt>Rede credenciada</dt>
+            <dd>Hospitais, clínicas, laboratórios e médicos que atendem pelo seu plano.</dd>
+          </div>
+          <div>
+            <dt>Sinistralidade</dt>
+            <dd>Proporção entre o que o plano gasta com atendimentos e o que arrecada. Pode influenciar o reajuste.</dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </main>
+  <footer class="rodape">
+    <div class="container">
+      <div class="rodape__grade">
+        <div>
+          <h2 class="rodape__titulo">VidaClara Saúde</h2>
+          <p>Operadora fictícia criada para fins educacionais. Registro de operadora nº 000000 (fictício).</p>
+          <p>Atendimento humano, informação clara e cuidado contínuo.</p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Ouvidoria</h2>
+          <p>Reclamações, sugestões e elogios.</p>
+          <p><a href="tel:08001234569">0800 123 4569</a></p>
+          <p><a href="mailto:ouvidoria@vidaclara.example">ouvidoria@vidaclara.example</a></p>
+        </div>
+        <div>
+          <h2 class="rodape__titulo">Emergência</h2>
+          <p>Em risco de vida, ligue para o SAMU: <a href="tel:192">192</a>.</p>
+          <p>Urgência do plano, 24 horas: <a href="tel:08001234567">0800 123 4567</a>.</p>
+        </div>
+      </div>
+      <p class="rodape__direitos">&copy; <span id="ano-atual">2026</span> VidaClara Saúde. Projeto educacional, sem fins comerciais.</p>
+    </div>
+  </footer>
+</body>
+</html>
