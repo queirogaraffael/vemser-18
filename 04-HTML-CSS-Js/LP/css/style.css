@@ -31,6 +31,7 @@
   --fonte-titulo: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fonte-corpo: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --fonte-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --escala-fonte: 1;
 
   /* Espaçamento e forma */
   --espaco-xs: 0.25rem;
@@ -79,6 +80,7 @@ html.tema-escuro {
 }
 
 html {
+  font-size: calc(100% * var(--escala-fonte));
   scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -219,8 +221,43 @@ a {
 
 .navegacao__acoes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--espaco-sm);
+}
+
+.barra-minimalista {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: var(--raio-md);
+  background-color: var(--cor-superficie-card);
+  overflow: hidden;
+}
+
+.botao--minimalista {
+  min-width: var(--alvo-minimo);
+  min-height: var(--alvo-minimo);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--cor-texto);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.botao--minimalista + .botao--minimalista {
+  border-inline-start: 1px solid var(--cor-borda-sutil);
+}
+
+.botao--minimalista:hover {
+  background-color: var(--cor-superficie-baixa);
+}
+
+.botao--minimalista[aria-disabled="true"] {
+  color: var(--cor-texto-variante);
+  cursor: not-allowed;
 }
 
 /* 5. Botões ---------------------------------------------------------------- */

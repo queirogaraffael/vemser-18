@@ -8,26 +8,41 @@
 
   const RAIZ = document.documentElement;
   const CHAVE_TEMA = 'playtroca:tema';
+  const CHAVE_ESCALA = 'playtroca:escala-fonte';
   const CLASSE_ESCURO = 'tema-escuro';
   const COR_CLARA = '#005F3C';
   const COR_ESCURA = '#101511';
+  const ESCALA = Object.freeze({ minima: 0.875, maxima: 2, passo: 0.125, padrao: 1 });
+  let escalaAtual = ESCALA.padrao;
 
-  /** @returns {string|null} */
-  function lerTemaSalvo() {
+  /** @param {string} chave @returns {string|null} */
+  function lerPreferencia(chave) {
     try {
-      return window.localStorage.getItem(CHAVE_TEMA);
+      return window.localStorage.getItem(chave);
     } catch {
       return null;
     }
   }
 
-  /** @param {'claro'|'escuro'} tema */
-  function salvarTema(tema) {
+  /** @param {string} chave @param {string} valor */
+  function salvarPreferencia(chave, valor) {
     try {
-      window.localStorage.setItem(CHAVE_TEMA, tema);
+      window.localStorage.setItem(chave, valor);
     } catch {
       /* Sem armazenamento: a preferência vale apenas nesta sessão. */
     }
+  }
+
+  /** @param {number} valor @returns {number} */
+  function limitarEscala(valor) {
+    if (!Number.isFinite(valor)) return ESCALA.padrao;
+    return Math.min(ESCALA.maxima, Math.max(ESCALA.minima, valor));
+  }
+
+  /** @param {number} escala */
+  function aplicarEscala(escala) {
+    escalaAtual = escala;
+    RAIZ.style.setProperty('--escala-fonte', String(escala));
   }
 
   /** @param {boolean} escuro */
@@ -37,12 +52,21 @@
     if (metaTema) metaTema.setAttribute('content', escuro ? COR_ESCURA : COR_CLARA);
   }
 
-  // Aplica o tema antes da pintura inicial para evitar flash claro/escuro.
-  const temaSalvo = lerTemaSalvo();
+  function ativarFontesExternas() {
+    const linkFontes = document.getElementById('google-fonts-css');
+    if (linkFontes && linkFontes.media !== 'all') linkFontes.media = 'all';
+  }
+
+  // Aplica preferências salvas assim que o script defer executa.
+  ativarFontesExternas();
+  const temaSalvo = lerPreferencia(CHAVE_TEMA);
   const prefereEscuro =
     temaSalvo === 'escuro' ||
     (temaSalvo === null && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   aplicarTema(prefereEscuro);
+
+  const escalaSalva = lerPreferencia(CHAVE_ESCALA);
+  if (escalaSalva !== null) aplicarEscala(limitarEscala(Number(escalaSalva)));
 
   /** @param {string} mensagem */
   function anunciar(mensagem) {
@@ -70,10 +94,42 @@
     botao.addEventListener('click', () => {
       const escuro = !RAIZ.classList.contains(CLASSE_ESCURO);
       aplicarTema(escuro);
-      salvarTema(escuro ? 'escuro' : 'claro');
+      salvarPreferencia(CHAVE_TEMA, escuro ? 'escuro' : 'claro');
       sincronizar(escuro);
       anunciar(escuro ? 'Modo escuro ativado.' : 'Modo claro ativado.');
     });
+  }
+
+  function iniciarTamanhoFonte() {
+    const botoes = document.querySelectorAll('[data-acao="fonte-menor"], [data-acao="fonte-maior"]');
+    if (!botoes.length) return;
+
+    const atualizarEstado = () => {
+      botoes.forEach((botao) => {
+        const reduzir = botao.dataset.acao === 'fonte-menor';
+        const noLimite = reduzir ? escalaAtual <= ESCALA.minima : escalaAtual >= ESCALA.maxima;
+        botao.setAttribute('aria-disabled', String(noLimite));
+      });
+    };
+
+    const alterar = (direcao) => {
+      const nova = limitarEscala(escalaAtual + direcao * ESCALA.passo);
+      if (nova === escalaAtual) {
+        anunciar(direcao > 0 ? 'Tamanho máximo do texto atingido.' : 'Tamanho mínimo do texto atingido.');
+        return;
+      }
+      aplicarEscala(nova);
+      salvarPreferencia(CHAVE_ESCALA, String(nova));
+      atualizarEstado();
+      anunciar(`Tamanho do texto: ${Math.round(nova * 100)}%.`);
+    };
+
+    botoes.forEach((botao) => {
+      const direcao = botao.dataset.acao === 'fonte-maior' ? 1 : -1;
+      botao.addEventListener('click', () => alterar(direcao));
+    });
+
+    atualizarEstado();
   }
 
   /**
@@ -180,6 +236,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     iniciarAlternadorDeTema();
+    iniciarTamanhoFonte();
     iniciarFormulario();
   });
 })();

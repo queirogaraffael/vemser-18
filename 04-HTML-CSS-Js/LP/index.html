@@ -9,9 +9,11 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap">
+  <link id="google-fonts-css" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js"></script>
+  <script src="js/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
@@ -28,6 +30,10 @@
       </a>
 
       <div class="navegacao__acoes">
+        <div class="barra-minimalista" role="group" aria-label="Tamanho do texto">
+          <button type="button" class="botao botao--minimalista" data-acao="fonte-menor">A-<span class="sr-only"> Diminuir texto</span></button>
+          <button type="button" class="botao botao--minimalista" data-acao="fonte-maior">A+<span class="sr-only"> Aumentar texto</span></button>
+        </div>
         <button id="botao-tema" type="button" class="botao botao--tema" aria-pressed="false" aria-label="Ativar modo escuro">
           <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
@@ -66,6 +72,8 @@
       <figure class="hero__figura">
         <img
           src="img/hero-games.jpg"
+          srcset="img/hero-games-mobile.jpg 480w, img/hero-games.jpg 960w"
+          sizes="(max-width: 1023px) 92vw, 540px"
           alt="Jogos físicos de console, cartucho retrô e controle sem fio organizados sobre mesa clara"
           width="960"
           height="720"
