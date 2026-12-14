@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlayTroca — Venda seus games e receba no Pix</title>
+  <meta name="description" content="Cadastre-se grátis na PlayTroca para vender seus jogos físicos de PS5, Nintendo Switch, Xbox e retrôs com frete segurado e pagamento via Pix em até 24h.">
+  <meta name="theme-color" content="#005F3C">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap">
+  <link id="google-fonts-css" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@600;700&amp;family=Space+Mono:wght@700&amp;display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="cabecalho">
+    <nav class="container navegacao" aria-label="Navegação principal">
+      <a class="marca" href="#conteudo-principal">
+        <span class="marca__icone" aria-hidden="true">
+          <svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M21.58 16.09 20.51 8.56A4 4 0 0 0 16.55 5H7.45a4 4 0 0 0-3.96 3.56l-1.07 7.53A2.75 2.75 0 0 0 5.14 19c1.04 0 2-.58 2.47-1.51l.93-1.86a1 1 0 0 1 .9-.55h5.12a1 1 0 0 1 .9.55l.93 1.86A2.75 2.75 0 0 0 21.58 16.09ZM11 11H9v2H7v-2H5V9h2V7h2v2h2v2Zm4.5 1a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm2.5-2.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Z"/>
+          </svg>
+        </span>
+        <span>PlayTroca</span>
+      </a>
+
+      <div class="navegacao__acoes">
+        <div class="barra-minimalista" role="group" aria-label="Tamanho do texto">
+          <button type="button" class="botao botao--minimalista" data-acao="fonte-menor">A-<span class="sr-only"> Diminuir texto</span></button>
+          <button type="button" class="botao botao--minimalista" data-acao="fonte-maior">A+<span class="sr-only"> Aumentar texto</span></button>
+        </div>
+        <button id="botao-tema" type="button" class="botao botao--tema" aria-pressed="false" aria-label="Ativar modo escuro">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <span id="texto-tema" class="botao--tema__texto">Modo escuro</span>
+        </button>
+        <a class="botao botao--primario" href="#cadastro">Quero vender meus jogos</a>
+      </div>
+      <p id="status-tema" class="sr-only" role="status"></p>
+    </nav>
+  </header>
+
+  <main id="conteudo-principal" class="principal">
+    <!-- Hero -->
+    <section class="container hero" aria-labelledby="hero-title">
+      <div class="hero__conteudo">
+        <div class="selo">
+          <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+          <span>Cadastro gratuito para vendedores</span>
+        </div>
+
+        <h1 id="hero-title" class="hero__titulo">Venda seus jogos parados e receba no Pix em até 24h</h1>
+        <p class="hero__descricao">Transforme sua coleção de PS5, Nintendo Switch, Xbox e retrôs em dinheiro rápido, com frete segurado e zero taxa de anúncio.</p>
+
+        <a class="botao botao--destaque" href="#cadastro">
+          <svg class="icone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M13 2 4 14h7l-1 8 10-12h-7l0-8Z"/>
+          </svg>
+          <span>Começar a vender agora</span>
+        </a>
+      </div>
+
+      <figure class="hero__figura">
+        <img
+          src="img/hero-games.jpg"
+          srcset="img/hero-games-mobile.jpg 480w, img/hero-games.jpg 960w"
+          sizes="(max-width: 1023px) 92vw, 540px"
+          alt="Jogos físicos de console, cartucho retrô e controle sem fio organizados sobre mesa clara"
+          width="960"
+          height="720"
+          fetchpriority="high"
+          decoding="async"
+          class="hero__imagem"
+        >
+      </figure>
+    </section>
+
+    <!-- 3 Benefícios -->
+    <section class="container bloco" aria-labelledby="beneficios-title">
+      <div class="secao-cabecalho">
+        <h2 id="beneficios-title" class="titulo-secao">Por que vender na PlayTroca</h2>
+        <p class="subtitulo-secao">Tudo pensado para você anunciar em minutos e receber sem dor de cabeça.</p>
+      </div>
+
+      <div class="grade-tres">
+        <article class="cartao">
+          <div class="cartao__topo">
+            <div class="cartao__icone" aria-hidden="true">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <circle cx="12" cy="12" r="2.5"/>
+                <path d="M6 12h.01M18 12h.01"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cartao__titulo">Pix em até 24h</h3>
+              <p class="cartao__subtitulo">Liquidez imediata</p>
+            </div>
+          </div>
+          <p class="cartao__texto">Assim que o comprador confirma o recebimento do jogo, o valor cai direto na sua chave Pix sem esperar dias úteis.</p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao__topo">
+            <div class="cartao__icone" aria-hidden="true">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M10 17h4V5H2v12h3"/>
+                <path d="M14 9h4l4 4v4h-3"/>
+                <circle cx="7.5" cy="17.5" r="2.5"/>
+                <circle cx="16.5" cy="17.5" r="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cartao__titulo">Frete 100% segurado</h3>
+              <p class="cartao__subtitulo">Etiqueta pré-paga grátis</p>
+            </div>
+          </div>
+          <p class="cartao__texto">Você imprime a etiqueta em um clique e posta nos Correios ou ponto parceiro sem pagar nada do bolso.</p>
+        </article>
+
+        <article class="cartao">
+          <div class="cartao__topo">
+            <div class="cartao__icone" aria-hidden="true">
+              <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <line x1="19" y1="5" x2="5" y2="19"/>
+                <circle cx="6.5" cy="6.5" r="2.5"/>
+                <circle cx="17.5" cy="17.5" r="2.5"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="cartao__titulo">Taxa fixa de apenas 9%</h3>
+              <p class="cartao__subtitulo">Só paga quando vender</p>
+            </div>
+          </div>
+          <p class="cartao__texto">Cadastrar sua conta e listar quantos títulos quiser é gratuito. Sem mensalidade e sem letras miúdas.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Prova social -->
+    <section class="faixa-suave" aria-labelledby="prova-social-title">
+      <div class="container bloco">
+        <div class="prova-topo">
+          <div class="secao-cabecalho">
+            <h2 id="prova-social-title" class="titulo-secao">Quem vende recomenda</h2>
+            <p class="subtitulo-secao">Milhares de jogadores e colecionadores já transformaram suas prateleiras em saldo.</p>
+          </div>
+
+          <div class="metricas" aria-label="Números da plataforma">
+            <div class="metrica">
+              <span class="metrica__valor">+14.200</span>
+              <span class="metrica__rotulo">Jogos vendidos</span>
+            </div>
+            <div class="metrica">
+              <span class="metrica__valor">99,4%</span>
+              <span class="metrica__rotulo">Envios seguros</span>
+            </div>
+            <div class="metrica">
+              <span class="metrica__valor">24h</span>
+              <span class="metrica__rotulo">Média no Pix</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grade-tres">
+          <article class="cartao depoimento">
+            <blockquote class="depoimento__texto">“Vendi três jogos de PS5 em um fim de semana. Gerei a etiqueta na hora e o Pix caiu no mesmo dia que o comprador recebeu.”</blockquote>
+            <div class="depoimento__autor">
+              <img src="img/avatar-rafael.jpg" alt="Foto de Rafael Mendes" width="44" height="44" loading="lazy" decoding="async" class="depoimento__avatar">
+              <div>
+                <span class="depoimento__nome">Rafael Mendes</span>
+                <span class="depoimento__meta">São Paulo, SP · 18 vendas</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cartao depoimento">
+            <blockquote class="depoimento__texto">“Tinha vários cartuchos de Switch parados. O cadastro levou menos de dois minutos e já financiei meu próximo lançamento.”</blockquote>
+            <div class="depoimento__autor">
+              <img src="img/avatar-camila.jpg" alt="Foto de Camila Duarte" width="44" height="44" loading="lazy" decoding="async" class="depoimento__avatar">
+              <div>
+                <span class="depoimento__nome">Camila Duarte</span>
+                <span class="depoimento__meta">Curitiba, PR · 11 vendas</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cartao depoimento">
+            <blockquote class="depoimento__texto">“Anuncio jogos retrô e edições de colecionador sem medo de golpe. O suporte e o seguro de envio dão total tranquilidade.”</blockquote>
+            <div class="depoimento__autor">
+              <img src="img/avatar-thiago.jpg" alt="Foto de Thiago Nogueira" width="44" height="44" loading="lazy" decoding="async" class="depoimento__avatar">
+              <div>
+                <span class="depoimento__nome">Thiago Nogueira</span>
+                <span class="depoimento__meta">Belo Horizonte, MG · 29 vendas</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + Formulário -->
+    <section class="container faq-cadastro" aria-labelledby="faq-title">
+      <div class="faq">
+        <div class="secao-cabecalho">
+          <h2 id="faq-title" class="titulo-secao">Dúvidas frequentes</h2>
+          <p class="subtitulo-secao">Respostas rápidas antes de você criar sua conta.</p>
+        </div>
+
+        <div class="faq__lista">
+          <details class="faq__item" open>
+            <summary class="faq__pergunta">
+              <span>Quanto custa anunciar meus jogos?</span>
+              <svg class="icone faq__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="faq__resposta">O cadastro e os anúncios são 100% gratuitos. Cobramos apenas uma taxa fixa de 9% quando a venda é concluída.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__pergunta">
+              <span>Quais consoles e formatos posso vender?</span>
+              <svg class="icone faq__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="faq__resposta">Aceitamos mídias físicas originais de PS5, PS4, Nintendo Switch, Xbox Series/One e cartuchos retrô em bom estado.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__pergunta">
+              <span>Quando o dinheiro cai na minha conta?</span>
+              <svg class="icone faq__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="faq__resposta">O Pix é enviado em até 24 horas após o comprador confirmar a entrega do pacote.</p>
+          </details>
+
+          <details class="faq__item">
+            <summary class="faq__pergunta">
+              <span>E se o pacote extraviar no caminho?</span>
+              <svg class="icone faq__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"/>
+              </svg>
+            </summary>
+            <p class="faq__resposta">Todos os envios feitos com nossa etiqueta oficial têm seguro integral contra extravio, garantindo seu pagamento.</p>
+          </details>
+        </div>
+      </div>
+
+      <div id="cadastro" class="cadastro">
+        <div class="secao-cabecalho">
+          <h2 id="form-title" class="cadastro__titulo">Crie seu cadastro de vendedor</h2>
+          <p class="subtitulo-secao">Preencha os 3 campos abaixo para liberar seu painel.</p>
+        </div>
+
+        <form id="seller-signup-form" class="formulario" aria-labelledby="form-title" novalidate>
+          <div class="campo">
+            <label class="campo__rotulo" for="nome">Nome completo</label>
+            <input
+              id="nome"
+              name="nome"
+              type="text"
+              class="campo__entrada"
+              required
+              aria-required="true"
+              autocomplete="name"
+              placeholder="Ex.: Lucas Ferreira"
+              aria-describedby="nome-erro"
+            >
+            <p id="nome-erro" class="campo__erro" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__rotulo" for="email">E-mail</label>
+            <div class="campo__entrada-grupo">
+              <svg class="icone campo__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-10 6L2 7"/>
+              </svg>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                class="campo__entrada campo__entrada--com-icone"
+                required
+                aria-required="true"
+                autocomplete="email"
+                inputmode="email"
+                placeholder="voce@email.com"
+                aria-describedby="email-erro"
+              >
+            </div>
+            <p id="email-erro" class="campo__erro" role="alert"></p>
+          </div>
+
+          <div class="campo">
+            <label class="campo__rotulo" for="whatsapp">WhatsApp</label>
+            <div class="campo__entrada-grupo">
+              <svg class="icone campo__icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <input
+                id="whatsapp"
+                name="whatsapp"
+                type="tel"
+                class="campo__entrada campo__entrada--com-icone"
+                required
+                aria-required="true"
+                autocomplete="tel"
+                inputmode="tel"
+                placeholder="(11) 99999-9999"
+                aria-describedby="whatsapp-erro"
+              >
+            </div>
+            <p id="whatsapp-erro" class="campo__erro" role="alert"></p>
+          </div>
+
+          <button type="submit" class="botao botao--destaque botao--largo">Criar meu cadastro grátis</button>
+
+          <p id="form-feedback" class="feedback" role="status" aria-live="polite" tabindex="-1" hidden>
+            Cadastro recebido! Enviamos o link do seu painel de vendas para o seu e-mail.
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <span class="rodape__marca">PlayTroca</span>
+      <p class="rodape__texto">Compra e venda segura de games físicos · Pagamento via Pix em até 24h</p>
+    </div>
+  </footer>
+</body>
+</html>
