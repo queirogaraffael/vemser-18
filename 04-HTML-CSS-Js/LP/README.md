@@ -18,8 +18,7 @@ Abra `index.html` diretamente no navegador ou via Live Server. Não há dependê
 
 ## Ajustes feitos para Lighthouse, PageSpeed e WAVE
 
-- **Performance:** Tailwind Play CDN e fonte Material Symbols removidos; substituídos por `css/style.css` puro (~9 KB) e SVGs inline.
-- **Imagens e CLS:** imagens locais otimizadas em `img/` com `width`/`height` explícitos, `fetchpriority="high"` no banner principal e `loading="lazy"` nos avatares.
-- **Fontes:** `preconnect` para Google Fonts com `display=swap` (Space Grotesk, Instrument Sans e Space Mono).
-- **Acessibilidade (WCAG AA):** skip link, `<label for>` explícito, validação inline com `aria-describedby`/`aria-invalid`, contraste auditado nos modos claro e escuro (incluindo bordas ≥ 3:1), alvos ≥ 44px, `scroll-padding-top` e `prefers-reduced-motion`.
+- **Performance:** Tailwind Play CDN e fonte Material Symbols removidos; `css/style.css` puro, `js/script.js` com `defer`, fontes não-bloqueantes (`preload` + `display=swap`) e SVGs inline.
+- **Imagens e CLS:** imagens locais otimizadas em `img/` com `width`/`height` explícitos, `srcset`/`sizes` no banner principal (`480w` no mobile e `960w` no desktop), `fetchpriority="high"` na hero e `loading="lazy"` nos avatares.
+- **Acessibilidade (WCAG AA):** skip link, controles minimalistas de tamanho de texto (`A-`/`A+`) e modo escuro, `<label for>` explícito, validação inline com `aria-describedby`/`aria-invalid`, contraste auditado nos modos claro e escuro (bordas ≥ 3:1), alvos ≥ 44px, `scroll-padding-top` e `prefers-reduced-motion`.
 - **SEO e Boas Práticas:** `<meta name="description">`, `theme-color`, `favicon.ico`, 1 único `<h1>` e semântica limpa.
