@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chesapeake Bistrô | Alta Gastronomia &amp; Delivery</title>
+  <meta name="description" content="Chesapeake Bistrô: cortes nobres, massas artesanais e adega selecionada entregues à sua mesa com precisão e etiqueta. Peça online com consulta automática de CEP e envio via WhatsApp.">
+  <meta name="theme-color" content="#6E1B2B">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap">
+  <link id="google-fonts-css" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet" media="print">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&amp;display=swap&amp;family=Plus+Jakarta+Sans:wght@400;600;700" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="cabecalho">
+    <div class="container cabecalho__conteudo">
+      <a class="marca" href="#conteudo-principal" aria-label="Chesapeake Bistrô - Página Inicial">
+        <span class="marca__emblema" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M8 22h8M12 15v7M6 2h12l-1 7a5 5 0 0 1-10 0L6 2Z"/>
+          </svg>
+        </span>
+        <span>Chesapeake Bistrô</span>
+      </a>
+
+      <div class="navegacao__controles">
+        <div class="barra-fonte" role="group" aria-label="Tamanho do texto">
+          <button type="button" class="btn-fonte" data-acao="fonte-menor">A-<span class="sr-only"> Diminuir texto</span></button>
+          <button type="button" class="btn-fonte" data-acao="fonte-maior">A+<span class="sr-only"> Aumentar texto</span></button>
+        </div>
+
+        <button type="button" id="btn-contraste" class="btn btn--contorno" aria-pressed="false">
+          Alto Contraste
+        </button>
+
+        <button
+          type="button"
+          id="btn-menu"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="menu-lista"
+          aria-label="Abrir menu de navegação"
+        >
+          ☰
+        </button>
+      </div>
+
+      <nav class="navegacao" aria-label="Navegação principal">
+        <ul id="menu-lista" class="nav-lista">
+          <li><a class="nav-link" href="#historia">Nossa História</a></li>
+          <li><a class="nav-link" href="#cardapio">Cardápio</a></li>
+          <li>
+            <a class="nav-link" href="#pedido">
+              Fazer Pedido
+              <span id="contador-carrinho" class="badge-contador" aria-label="itens no pedido">0</span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Chesapeake%20Bistr%C3%B4%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida%20sobre%20o%20card%C3%A1pio."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--whatsapp"
+              aria-label="Abrir WhatsApp para falar com a equipe do Chesapeake Bistrô (abre em nova aba)"
+            >
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <p id="status-acessibilidade" class="sr-only" role="status"></p>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" class="principal">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="container hero__grid">
+        <div class="hero__texto">
+          <span class="selo-editorial">Alta Gastronomia • Delivery</span>
+          <h1 id="hero-titulo" class="hero__titulo">Alta gastronomia no conforto da sua mesa.</h1>
+          <p class="hero__subtitulo">
+            Cortes nobres preparados lentamente, massas artesanais e uma adega curada — entregues à sua porta com precisão, etiqueta e sabor inesquecível.
+          </p>
+          <a href="#cardapio" class="btn btn--primario">Explorar o cardápio</a>
+        </div>
+
+        <figure class="hero__imagem">
+          <img
+            src="img/hero-bistro.jpg"
+            srcset="img/hero-bistro-mobile.jpg 480w, img/hero-bistro.jpg 960w"
+            sizes="(max-width: 959px) 92vw, 540px"
+            alt="Corte nobre de carne ao ponto com redução brilhante de vinho tinto, purê cremoso e ervas frescas em prato artesanal"
+            width="960"
+            height="640"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <!-- Nossa História (curta e elegante) -->
+    <section id="historia" class="historia" aria-labelledby="historia-titulo">
+      <div class="container historia__conteudo">
+        <h2 id="historia-titulo" class="secao-titulo">Nossa História — A arte do corte perfeito</h2>
+        <blockquote class="historia__epigrafe">“A cortesia é o tempero mais raro à mesa.”</blockquote>
+        <p class="historia__texto">
+          Entre as paredes discretas de Baltimore e as memórias de Florença, nasceu o Chesapeake Bistrô. Aqui, a cozinha não conhece pressa nem descuido: ao som das Variações Goldberg de Bach, cada corte passa por uma precisão quase cirúrgica, repousa em reduções pacientes de vinho tinto e recebe ervas colhidas no auge do frescor. Não servimos apenas um jantar — convidamos você a um ritual para todos os sentidos, entregue à sua porta com impecável etiqueta.
+        </p>
+
+        <div class="pilares">
+          <article class="pilar">
+            <h3 class="pilar__titulo">Precisão Cirúrgica</h3>
+            <p class="pilar__texto">Cortes nobres selecionados e preparo milimétrico em baixa temperatura.</p>
+          </article>
+          <article class="pilar">
+            <h3 class="pilar__titulo">Etiqueta de Salão</h3>
+            <p class="pilar__texto">Hospitalidade clássica inspirada nos grandes jantares de Baltimore e Florença.</p>
+          </article>
+          <article class="pilar">
+            <h3 class="pilar__titulo">Ritual Completo</h3>
+            <p class="pilar__texto">Sugestão de harmonização em cada prato e entrega térmica impecável.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cardápio + Consumo de API (TheMealDB) -->
+    <section id="cardapio" class="cardapio container" aria-labelledby="cardapio-titulo">
+      <div class="cardapio__cabecalho">
+        <div>
+          <h2 id="cardapio-titulo" class="secao-titulo">Cardápio do Dia</h2>
+          <p class="cardapio__subtitulo">
+            Escolha seus pratos e rótulos da adega ou busque novas sugestões da cozinha em tempo real via API.
+          </p>
+        </div>
+
+        <div class="controles-cardapio" role="region" aria-label="Filtros do cardápio">
+          <div class="filtros-grupo" role="group" aria-label="Filtrar por categoria">
+            <button type="button" class="btn-filtro" data-filtro="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="btn-filtro" data-filtro="carnes" aria-pressed="false">Carnes</button>
+            <button type="button" class="btn-filtro" data-filtro="massas" aria-pressed="false">Massas</button>
+            <button type="button" class="btn-filtro" data-filtro="vinhos" aria-pressed="false">Vinhos &amp; Champanhes</button>
+          </div>
+
+          <button type="button" id="btn-carregar-api" class="btn btn--dourado">
+            + Carregar novos pratos (API)
+          </button>
+        </div>
+      </div>
+
+      <div id="status-cardapio" class="sr-only" aria-live="polite"></div>
+      <div id="lista-pratos" class="cards-grid"></div>
+    </section>
+
+    <!-- Fazer Pedido + Carrinho (localStorage) + ViaCEP + WhatsApp -->
+    <section id="pedido" class="secao-pedido" aria-labelledby="pedido-titulo">
+      <div class="container">
+        <div class="pedido-wrapper">
+          <div>
+            <h2 id="pedido-titulo" class="secao-titulo">Fazer Pedido</h2>
+            <p class="cardapio__subtitulo">
+              Revise seus itens salvos, informe seu CEP para consulta automática e finalize enviando direto pelo WhatsApp.
+            </p>
+          </div>
+
+          <div class="pedido-layout">
+            <!-- Resumo do Carrinho (localStorage) -->
+            <div class="carrinho-box" aria-labelledby="titulo-carrinho">
+            <div class="carrinho-box__topo">
+              <h3 id="titulo-carrinho" class="pilar__titulo">1. Seu Pedido</h3>
+              <button type="button" id="btn-limpar-carrinho" class="btn btn--contorno" hidden>
+                Limpar pedido
+              </button>
+            </div>
+            <p id="carrinho-vazio" class="pilar__texto">
+              Seu pedido ainda está vazio. Escolha um prato ou vinho no <a class="rodape__link" href="#cardapio">Cardápio acima</a>.
+            </p>
+            <ul id="lista-carrinho" class="carrinho-lista" aria-live="polite"></ul>
+            <p id="erro-carrinho" class="mensagem-erro" role="alert"></p>
+            <div id="linha-total" class="carrinho-total" hidden>
+              <span>Total do pedido</span>
+              <span id="valor-total">R$ 0,00</span>
+            </div>
+          </div>
+
+          <form id="form-pedido" class="formulario" novalidate>
+            <fieldset class="grupo">
+              <legend>2. Seus Dados</legend>
+              <div class="form-grid">
+                <div class="campo">
+                  <label for="nome">Nome completo <span aria-hidden="true">*</span></label>
+                  <input type="text" id="nome" name="nome" required minlength="3" autocomplete="name" aria-describedby="erro-nome">
+                  <span id="erro-nome" class="mensagem-erro" role="alert"></span>
+                </div>
+
+                <div class="campo">
+                  <label for="telefone">WhatsApp / Telefone <span aria-hidden="true">*</span></label>
+                  <input type="tel" id="telefone" name="telefone" required placeholder="(51) 99999-9999" maxlength="15" inputmode="tel" autocomplete="tel" aria-describedby="erro-telefone">
+                  <span id="erro-telefone" class="mensagem-erro" role="alert"></span>
+                </div>
+
+                <div class="campo campo--largo">
+                  <label for="email">E-mail <span aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="voce@exemplo.com" inputmode="email" autocomplete="email" aria-describedby="erro-email">
+                  <span id="erro-email" class="mensagem-erro" role="alert"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="grupo">
+              <legend>3. Endereço de Entrega (ViaCEP)</legend>
+              <div class="form-grid">
+                <div class="campo">
+                  <label for="cep">CEP <span aria-hidden="true">*</span></label>
+                  <div class="cep-wrapper">
+                    <input type="text" id="cep" name="cep" required placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code" aria-describedby="erro-cep status-cep">
+                    <span id="status-cep" class="status-cep" aria-live="polite"></span>
+                  </div>
+                  <span id="erro-cep" class="mensagem-erro" role="alert"></span>
+                </div>
+
+                <div class="campo">
+                  <label for="numero">Número e complemento <span aria-hidden="true">*</span></label>
+                  <input type="text" id="numero" name="numero" required placeholder="Ex.: 420, Apto 302" aria-describedby="erro-numero">
+                  <span id="erro-numero" class="mensagem-erro" role="alert"></span>
+                </div>
+
+                <div class="campo">
+                  <label for="logradouro">Rua / Avenida <span aria-hidden="true">*</span></label>
+                  <input type="text" id="logradouro" name="logradouro" required autocomplete="street-address" aria-describedby="erro-logradouro">
+                  <span id="erro-logradouro" class="mensagem-erro" role="alert"></span>
+                </div>
+
+                <div class="campo">
+                  <label for="bairro">Bairro <span aria-hidden="true">*</span></label>
+                  <input type="text" id="bairro" name="bairro" required aria-describedby="erro-bairro">
+                  <span id="erro-bairro" class="mensagem-erro" role="alert"></span>
+                </div>
+
+                <div class="campo campo--largo">
+                  <label for="cidade">Cidade / UF <span aria-hidden="true">*</span></label>
+                  <input type="text" id="cidade" name="cidade" required aria-describedby="erro-cidade">
+                  <span id="erro-cidade" class="mensagem-erro" role="alert"></span>
+                </div>
+              </div>
+              <p id="previsao-entrega" class="previsao-entrega" role="status" aria-live="polite" hidden></p>
+            </fieldset>
+
+            <fieldset class="grupo">
+              <legend>4. Pagamento e Observações</legend>
+              <div class="campo">
+                <span class="pilar__titulo">Forma de pagamento <span aria-hidden="true">*</span></span>
+                <div class="opcoes-pagamento">
+                  <label class="opcao-radio"><input type="radio" name="pagamento" value="Pix" required> Pix</label>
+                  <label class="opcao-radio"><input type="radio" name="pagamento" value="Cartão na entrega"> Cartão na entrega</label>
+                  <label class="opcao-radio"><input type="radio" name="pagamento" value="Dinheiro"> Dinheiro</label>
+                </div>
+                <span id="erro-pagamento" class="mensagem-erro" role="alert"></span>
+              </div>
+
+              <div class="campo">
+                <label for="observacoes">Observações para a cozinha (opcional)</label>
+                <textarea id="observacoes" name="observacoes" maxlength="300" placeholder="Ex.: ponto da carne, retirar algum ingrediente ou recado para entrega."></textarea>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="btn btn--primario btn--largo">Confirmar Pedido</button>
+
+            <div id="feedback-pedido" class="feedback-pedido" role="status" aria-live="polite" tabindex="-1" hidden>
+              <p id="feedback-texto" class="feedback-pedido__titulo"></p>
+              <p id="feedback-resumo"></p>
+              <a
+                id="btn-enviar-whatsapp"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--whatsapp"
+              >
+                Enviar pedido pelo WhatsApp
+              </a>
+            </div>
+          </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__conteudo">
+      <p>&copy; <span id="ano-atual">2026</span> Chesapeake Bistrô · Projeto educacional (dados fictícios).</p>
+      <p>
+        Atendimento:
+        <a
+          class="rodape__link"
+          href="https://wa.me/5551999999999?text=Ol%C3%A1!%20Gostaria%20de%20falar%20com%20o%20Chesapeake%20Bistr%C3%B4."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp (51) 99999-9999
+        </a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
