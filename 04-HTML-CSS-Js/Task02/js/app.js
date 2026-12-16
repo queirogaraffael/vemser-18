@@ -687,19 +687,23 @@
         .filter(Boolean)
         .join('\n');
 
+      const urlWhatsapp = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagemWhatsapp)}`;
+
       if (btnEnviarWhatsapp) {
-        btnEnviarWhatsapp.href = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagemWhatsapp)}`;
+        btnEnviarWhatsapp.href = urlWhatsapp;
       }
       if (feedbackTexto) {
-        feedbackTexto.textContent = `Pedido pronto, ${nome}!`;
+        feedbackTexto.textContent = `Pedido confirmado, ${nome}!`;
       }
       if (feedbackResumo) {
-        feedbackResumo.textContent = `Total de ${formatarMoeda(totalValor)} para entrega em ${logradouro}, ${numero} (${bairro}). Clique abaixo para enviar no WhatsApp.`;
+        feedbackResumo.textContent = `Total de ${formatarMoeda(totalValor)} para entrega em ${logradouro}, ${numero} (${bairro}). O WhatsApp foi aberto com o resumo completo.`;
       }
       if (feedbackPedido) {
         feedbackPedido.hidden = false;
         feedbackPedido.focus();
       }
+
+      window.open(urlWhatsapp, '_blank', 'noopener,noreferrer');
     });
 
     /* --- Inicialização --- */
